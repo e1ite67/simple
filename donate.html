@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Best Food Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    try {
+      var v = localStorage.getItem('bff_bg');
+      if (v) document.documentElement.style.setProperty('--bg', v);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="brand">Best Food Finder</a>
+    <div class="nav-links">
+      <a href="index.html">Find food</a>
+      <a href="donate.html" class="active">Donate</a>
+    </div>
+  </nav>
+
+  <main class="donate-wrap">
+    <div class="donate-card">
+      <h2>Support this project</h2>
+      <p class="lead">
+        If Best Food Finder helped you discover a great meal,
+        a small tip keeps it free, ad-free, and improving.
+      </p>
+
+      <div class="pay-tile">
+        <div class="tag">Apple Cash · iPhone only</div>
+        <div class="method">Send via Apple Pay</div>
+        <div class="number" id="phone">(858) 341-9924</div>
+
+        <div class="btn-row">
+          <a class="primary-btn" href="sms:+18583419924">Open Messages</a>
+          <button class="secondary-btn" id="copy-btn" type="button">Copy number</button>
+        </div>
+      </div>
+
+      <div class="steps">
+        <h3>How to send (iPhone)</h3>
+        <ol>
+          <li>Tap <strong>Open Messages</strong> above. A new conversation to (858) 341-9924 opens.</li>
+          <li>In the message bar, tap the <strong>+</strong> icon (or App Store icon).</li>
+          <li>Choose <strong>Apple Cash</strong>.</li>
+          <li>Enter the amount, tap <strong>Pay</strong>, then send the message.</li>
+          <li>Confirm with Face ID / Touch ID. That's it — thank you.</li>
+        </ol>
+      </div>
+
+      <p class="note">
+        Apple Cash requires an iPhone with Apple Pay set up.
+        No iPhone? Drop me a note via the contact info on the site I shared this from.
+      </p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script src="settings.js"></script>
+
+  <footer>
+    <p>Thanks for the support — every tip helps me keep this running.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const phone = '+18583419924';
+      const btn = document.getElementById('copy-btn');
+      const toast = document.getElementById('toast');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1600);
+      }
+
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(phone);
+          showToast('Copied ' + phone);
+        } catch (e) {
+          // fallback for older browsers
+          const ta = document.createElement('textarea');
+          ta.value = phone;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Copied ' + phone); }
+          catch { showToast('Copy failed — long-press the number'); }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

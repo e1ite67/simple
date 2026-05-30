@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Food Finder — restaurants anywhere in the world</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Apply saved background before first paint to avoid flash.
+    try {
+      var v = localStorage.getItem('bff_bg');
+      if (v) document.documentElement.style.setProperty('--bg', v);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="brand">Best Food Finder</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Find food</a>
+      <a href="donate.html">Donate</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Best Food Finder</h1>
+    <p class="tagline">Restaurants, cuisines, websites &amp; menus — anywhere on the planet.</p>
+  </header>
+
+  <main>
+    <section class="search-card">
+      <div class="row">
+        <input
+          id="location-input"
+          type="text"
+          autocomplete="off"
+          placeholder="City, neighborhood, or address — e.g. Tokyo Shibuya, Paris 11e, San Diego CA, Mumbai Bandra West"
+        />
+        <button id="geo-btn" class="ghost" title="Use my current location">Use my location</button>
+      </div>
+
+      <div class="row filters">
+        <label>
+          Cuisine
+          <select id="cuisine-filter">
+            <option value="">Any</option>
+            <option value="italian">Italian</option>
+            <option value="japanese">Japanese</option>
+            <option value="sushi">Sushi</option>
+            <option value="ramen">Ramen</option>
+            <option value="chinese">Chinese</option>
+            <option value="korean">Korean</option>
+            <option value="thai">Thai</option>
+            <option value="vietnamese">Vietnamese</option>
+            <option value="indian">Indian</option>
+            <option value="mexican">Mexican</option>
+            <option value="french">French</option>
+            <option value="mediterranean">Mediterranean</option>
+            <option value="greek">Greek</option>
+            <option value="turkish">Turkish</option>
+            <option value="lebanese">Lebanese</option>
+            <option value="american">American</option>
+            <option value="burger">Burger</option>
+            <option value="pizza">Pizza</option>
+            <option value="seafood">Seafood</option>
+            <option value="steak_house">Steakhouse</option>
+            <option value="bbq">BBQ</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="cafe">Cafe</option>
+            <option value="bakery">Bakery</option>
+          </select>
+        </label>
+
+        <label>
+          Radius
+          <select id="radius">
+            <option value="500">500 m</option>
+            <option value="1000">1 km</option>
+            <option value="2000" selected>2 km</option>
+            <option value="5000">5 km</option>
+            <option value="10000">10 km</option>
+            <option value="20000">20 km</option>
+            <option value="50000">50 km</option>
+            <option value="100000">100 km</option>
+            <option value="200000">200 km</option>
+            <option value="500000">500 km</option>
+          </select>
+        </label>
+
+        <label>
+          Sort
+          <select id="sort">
+            <option value="completeness" selected>Best (data-rich first)</option>
+            <option value="name">Name (A-Z)</option>
+            <option value="distance">Nearest</option>
+          </select>
+        </label>
+
+        <button id="search-btn" class="primary">Search</button>
+      </div>
+    </section>
+
+    <div id="status" class="status" aria-live="polite"></div>
+
+    <div class="view-toolbar" id="view-toolbar" hidden>
+      <button id="toggle-map" type="button" class="nav-btn">Hide map</button>
+      <a id="open-in-gmaps" class="nav-btn" target="_blank" rel="noopener" href="#">Open area in Google Maps</a>
+    </div>
+
+    <div id="map" class="map-container" aria-label="Map of search results"></div>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <footer>
+    <p>
+      Restaurant data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors via the Overpass API.
+      Geocoding by <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>.
+      Menus &amp; pricing aren't on a free global API — we link to each restaurant's official site and a Google menu search.
+    </p>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
